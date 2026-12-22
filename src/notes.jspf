@@ -1,0 +1,21 @@
+<%-- Notes d'un document. Variables attendues : noteType ("COMMANDE" ou "FACTURE") et noteDoc (id du document). --%>
+<% List<Note> notes = (List<Note>) request.getAttribute("notes"); %>
+<div class="card">
+    <div class="card-head"><h2>Notes (<%= notes.size() %>)</h2><span class="muted">Visibles par les utilisateurs qui consultent ce document</span></div>
+    <div class="card-body">
+        <form method="post" action="<%= ctx %>/notes" class="note-form">
+            <%= Fmt.csrf(session) %>
+            <input type="hidden" name="typeDocument" value="<%= noteType %>">
+            <input type="hidden" name="idDocument" value="<%= noteDoc %>">
+            <textarea name="contenu" rows="2" maxlength="1000" required placeholder="Écrire une note pour l'équipe…"></textarea>
+            <button class="btn btn-primary btn-sm" type="submit">Ajouter la note</button>
+        </form>
+        <% for (Note n : notes) { %>
+        <div class="note">
+            <div class="note-head"><strong><%= Fmt.esc(n.getAuteur()) %></strong><span class="muted"><%= Fmt.dateHeure(n.getDateCreation()) %></span></div>
+            <div class="note-body"><%= Fmt.esc(n.getContenu()) %></div>
+        </div>
+        <% } %>
+        <% if (notes.isEmpty()) { %><p class="muted" style="margin:14px 0 0">Aucune note pour le moment.</p><% } %>
+    </div>
+</div>

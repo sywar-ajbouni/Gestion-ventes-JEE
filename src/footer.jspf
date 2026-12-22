@@ -1,0 +1,7 @@
+        </div>
+        <footer class="footer">Projet de fin de semestre · Développement JEE · Servlets, JSP, JavaBeans, JDBC &amp; SQL Server</footer>
+    </main>
+</div>
+<script src="<%= ctx %>/js/app.js"></script>
+</body>
+</html>
