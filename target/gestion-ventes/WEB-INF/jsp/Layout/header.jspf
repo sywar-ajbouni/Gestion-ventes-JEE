@@ -1,0 +1,76 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"
+    import="java.util.*,java.math.BigDecimal,java.time.LocalDate,tn.isg.ventes.model.*,tn.isg.ventes.util.*" %>
+<%
+    Utilisateur user = (Utilisateur) session.getAttribute("user");
+    String ctx = request.getContextPath();
+    String flashSuccess = (String) session.getAttribute("flashSuccess");
+    String flashError = (String) session.getAttribute("flashError");
+    session.removeAttribute("flashSuccess");
+    session.removeAttribute("flashError");
+    String requestError = (String) request.getAttribute("error");
+%>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= Fmt.esc(pageTitle) %> · Gestion des ventes</title>
+    <link rel="icon" type="image/png" href="<%= ctx %>/css/img/logo.png">
+    <link rel="stylesheet" href="<%= ctx %>/css/style.css?v=4">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <img class="brand-logo" src="<%= ctx %>/css/img/logo.png" alt="Logo GV">
+            <span class="brand-text">Gestion des ventes<small>Suivi commercial</small></span>
+        </div>
+        <nav class="nav">
+            <a href="<%= ctx %>/dashboard" class="<%= "dashboard".equals(active) ? "active" : "" %>">Tableau de bord</a>
+            <div class="nav-title">Référentiels</div>
+            <% if (AccessPolicy.canRead(user, "clients")) { %>
+            <a href="<%= ctx %>/clients" class="<%= "clients".equals(active) ? "active" : "" %>">Clients</a>
+            <% } %>
+            <% if (AccessPolicy.canRead(user, "produits")) { %>
+            <a href="<%= ctx %>/produits" class="<%= "produits".equals(active) ? "active" : "" %>">Produits &amp; stock</a>
+            <% } %>
+            <div class="nav-title">Processus commercial</div>
+            <% if (AccessPolicy.canRead(user, "commandes")) { %>
+            <a href="<%= ctx %>/commandes" class="<%= "commandes".equals(active) ? "active" : "" %>">Commandes</a>
+            <% } %>
+            <% if (AccessPolicy.canRead(user, "livraisons")) { %>
+            <a href="<%= ctx %>/livraisons" class="<%= "livraisons".equals(active) ? "active" : "" %>">Bons de livraison</a>
+            <% } %>
+            <% if (AccessPolicy.canRead(user, "factures")) { %>
+            <a href="<%= ctx %>/factures" class="<%= "factures".equals(active) ? "active" : "" %>">Factures</a>
+            <% } %>
+            <% if (AccessPolicy.canRead(user, "reglements")) { %>
+            <a href="<%= ctx %>/reglements" class="<%= "reglements".equals(active) ? "active" : "" %>">Règlements</a>
+            <% } %>
+            <% if (AccessPolicy.canRead(user, "journal")) { %>
+            <div class="nav-title">Suivi</div>
+            <a href="<%= ctx %>/journal" class="<%= "journal".equals(active) ? "active" : "" %>">Journal d'activité</a>
+            <% } %>
+            <% if (AccessPolicy.canRead(user, "utilisateurs")) { %>
+            <div class="nav-title">Administration</div>
+            <a href="<%= ctx %>/utilisateurs" class="<%= "utilisateurs".equals(active) ? "active" : "" %>">Utilisateurs &amp; rôles</a>
+            <% } %>
+        </nav>
+        <div class="sidebar-user">
+            <div class="avatar"><%= Fmt.esc(user.getPrenom().isEmpty() ? "?" : user.getPrenom().substring(0, 1).toUpperCase()) %></div>
+            <div class="who">
+                <strong><%= Fmt.esc(user.getNomComplet()) %></strong>
+                <span><%= Fmt.esc(user.getRolesLibelle()) %></span>
+            </div>
+            <a class="logout" href="<%= ctx %>/logout" title="Se déconnecter">Quitter</a>
+        </div>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <h1><%= Fmt.esc(pageTitle) %></h1>
+            <div class="topbar-date"><%= Fmt.date(LocalDate.now()) %></div>
+        </header>
+        <div class="content">
+            <% if (flashSuccess != null) { %><div class="alert alert-success"><%= Fmt.esc(flashSuccess) %></div><% } %>
+            <% if (flashError != null) { %><div class="alert alert-danger"><%= Fmt.esc(flashError) %></div><% } %>
+            <% if (requestError != null) { %><div class="alert alert-danger"><%= Fmt.esc(requestError) %></div><% } %>
